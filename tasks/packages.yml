@@ -1,0 +1,12 @@
+---
+- name: Homebrew formulae installed
+  become: false
+  community.general.homebrew:
+    name: "{{ homebrew_formulae }}"
+  when: homebrew_formulae is defined
+    
+- name: Homebrew casks installed
+  become: false
+  community.general.homebrew_cask:
+    name: "{{ homebrew_casks }}"
+  when: homebrew_casks is defined

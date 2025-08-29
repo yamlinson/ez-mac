@@ -1,0 +1,28 @@
+---
+configure_dock: false
+dockitems_remove: []
+# - Freeform
+# - TV
+# - Music
+# - 'App Store'
+dockitems_persist: []
+# - name: kitty
+#   path: "/some/path"
+#   pos: 4
+
+configure_dotfiles: false
+dotfiles_users: []
+#  - name: ryan
+#    repo: https://github.com/yamlinson/dotfiles.git
+
+homebrew_taps: []
+
+homebrew_formulae: []
+  # - chezmoi
+  # - neovim
+  # - tmux
+
+homebrew_casks: []
+  # - firefox
+  # - karabiner-elements
+  # - kitty

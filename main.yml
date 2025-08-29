@@ -1,0 +1,19 @@
+---
+- name: Configure host.
+  hosts: localhost
+  connection: local
+
+  pre_tasks:
+    - name: Include playbook configuration.
+      include_vars: "{{ item }}"
+      with_fileglob:
+        - "{{ playbook_dir }}/config.yml"
+
+  roles:
+    - role: dock
+      when: configure_dock
+    - role: dotfiles
+      when: configure_dotfiles
+
+  tasks:
+    - import_tasks: tasks/packages.yml

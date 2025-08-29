@@ -1,0 +1,21 @@
+---
+- name: Chezmoi installed
+  community.general.homebrew:
+    name: chezmoi
+
+- name: Chezmoi configured for specified users
+  when: dotfiles_users is defined
+  block:
+
+    - name: Check if Chezmoi dir already exists
+      ansible.builtin.stat:
+        path: /Users/{{ item.name }}/.local/share/chezmoi/
+      register: chezmoi_dir
+      loop: "{{ dotfiles_users }}"
+
+    - name: Initialize Chezmoi
+      ansible.builtin.shell: |
+        chezmoi init --apply {{ item.item.repo }}
+      when: not item.stat.exists
+      loop: "{{ chezmoi_dir.results }}"
+
